@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OLAHRAGA DER</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: white;
+}
+
+header {
+    background: #111;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header h2 span {
+    color: #00e676;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+nav a:hover {
+    color: #00e676;
+}
+
+.hero {
+    min-height: 480px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, #080808 15%, #08080899),
+    url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1400");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #00e676;
+}
+
+.hero p {
+    color: #ccc;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: #00e676;
+    color: black;
+    padding: 14px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 30px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.search-box {
+    max-width: 500px;
+    margin: 25px auto;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #00e676;
+    background: #171717;
+    color: white;
+    outline: none;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #171717;
+    border: 1px solid #292929;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #00e676;
+    box-shadow: 0 10px 30px #00e67620;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card h3 {
+    color: #00e676;
+    padding: 15px 15px 5px;
+}
+
+.card p {
+    color: #bbb;
+    padding: 10px 15px 20px;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.benefits div {
+    background: #171717;
+    padding: 25px;
+    border-left: 4px solid #00e676;
+}
+
+.jadwal {
+    background: #101010;
+    text-align: center;
+}
+
+.jadwal p {
+    color: #aaa;
+    margin: 15px 0;
+}
+
+button {
+    background: #00e676;
+    color: black;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+#pesan {
+    margin-top: 20px;
+    color: #00e676;
+}
+
+#topBtn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    border-radius: 50%;
+    display: none;
+    z-index: 20;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .8s;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #050505;
+    color: #777;
+    line-height: 1.8;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    section {
+        padding: 50px 5%;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .card img {
+        height: 130px;
+    }
+
+    .card h3 {
+        font-size: 15px;
+    }
+
+    .card p {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>OLAHRAGA<span>DEWE</span></h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#olahraga">Olahraga</a>
+        <a href="#manfaat">Manfaat</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p style="color:#00e676;letter-spacing:3px">
+            WELCOME TO OLAHRAGA DEWE
+        </p>
+
+        <h1>HIDUP SEHAT<br>DENGAN <span>OLAHRAGA</span></h1>
+
+        <p>
+            Bangun tubuh yang sehat dan kuat.
+            Temukan olahraga favoritmu dan mulai
+            perjalanan hidup sehat hari ini.
+        </p>
+
+        <a href="#olahraga" class="btn">Mulai Sekarang</a>
+    </div>
+</section>
+
+<section id="olahraga">
+    <h2 class="section-title">Jenis Olahraga</h2>
+    <p class="subtitle">Temukan olahraga favoritmu</p>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari olahraga..."
+            onkeyup="cariOlahraga()">
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600">
+            <h3>Sepak Bola</h3>
+            <p>Melatih kerja sama tim dan stamina.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600">
+            <h3>Bola Basket</h3>
+            <p>Melatih koordinasi dan kelincahan.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=600">
+            <h3>Lari</h3>
+            <p>Meningkatkan kebugaran jantung.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=600">
+            <h3>Bersepeda</h3>
+            <p>Melatih kekuatan kaki.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600">
+            <h3>Yoga</h3>
+            <p>Melatih keseimbangan dan kelenturan.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600">
+            <h3>Senam</h3>
+            <p>Melatih koordinasi tubuh.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600">
+            <h3>Renang</h3>
+            <p>Melatih pernapasan dan otot.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1611251135345-18c56206b863?w=600">
+            <h3>Bulu Tangkis</h3>
+            <p>Melatih refleks dan kecepatan.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=600">
+            <h3>Angkat Beban</h3>
+            <p>Melatih kekuatan otot.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1599058918144-1ffabb6ab9a0?w=600">
+            <h3>Boxing</h3>
+            <p>Melatih koordinasi dan kebugaran.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROfxvaQ6JkI1fuMsOaG_nkFYldYDg5jGZZzii4s06Geg&s=10">
+            <h3>Tenis</h3>
+            <p>Melatih fokus dan kelincahan.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=600">
+            <h3>Voli</h3>
+            <p>Melatih kerja sama tim.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600">
+            <h3>Jogging</h3>
+            <p>Lari santai menjaga kebugaran.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxOz7xQFWWaV2yenkyxYrLwJmwFPDTfurqQ8f1ci_Gvg&s=10">
+            <h3>Push Up</h3>
+            <p>Melatih otot dada dan lengan.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOHIyk7GXDl5P6JvIgRebAkE5gNRFzD-Md7ZGuC6JNHQ&s=10">
+            <h3>Panahan</h3>
+            <p>Melatih konsentrasi dan ketelitian.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="manfaat">
+    <h2 class="section-title">Manfaat Olahraga</h2>
+
+    <div class="benefits">
+        <div>01. Menjaga kesehatan tubuh</div>
+        <div>02. Meningkatkan stamina</div>
+        <div>03. Menjaga kesehatan jantung</div>
+        <div>04. Membantu mengurangi stres</div>
+        <div>05. Meningkatkan kualitas tidur</div>
+        <div>06. Melatih kekuatan otot</div>
+    </div>
+</section>
+
+<section class="jadwal">
+    <h2>Waktunya Bergerak!</h2>
+    <p>Luangkan waktu untuk berolahraga.</p>
+
+    <button onclick="mulaiOlahraga()">
+        Mulai Olahraga
+    </button>
+
+    <h3 id="pesan"></h3>
+</section>
+
+<footer>
+    <p>© 2026 SPORTZONE</p>
+    <p>Sehat, Kuat, dan Aktif</p>
+</footer>
+
+<button id="topBtn" onclick="keAtas()">↑</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>
